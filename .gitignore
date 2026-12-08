@@ -1,0 +1,11 @@
+# Compiled binaries & build artifacts
+dist/*.exe
+src/*.res
+src/*.o
+release/
+*.msi
+*.wixpdb
+*.log
+*.bak
+.vs/
+build/

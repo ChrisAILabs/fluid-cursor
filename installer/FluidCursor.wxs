@@ -1,0 +1,80 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Fluid Cursor"
+           Manufacturer="ChrisAILabs"
+           Version="1.1.8.0"
+           UpgradeCode="6F1C2B7E-8A0D-4C55-9E2B-FC0A1D5E7C31"
+           Scope="perUser"
+           Compressed="yes">
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Fluid Cursor is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+
+    <Icon Id="AppIcon" SourceFile="..\dist\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://x.com/ChrisAILabs" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/ChrisAILabs" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="FluidCursor" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Fluid Cursor" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="StartupFolder" />
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="..\dist\**" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="AppShortcuts">
+      <Component Id="StartMenuShortcuts" Directory="AppMenuFolder" Guid="A3C1E8B0-2D94-4F7A-9B12-4E8C5F1D3A01">
+        <Shortcut Id="MenuApp"
+                  Name="Fluid Cursor"
+                  Description="Fluid Cursor mouse effects (Ctrl+Alt+F on/off, Ctrl+Alt+S settings, Ctrl+Alt+Q quit)"
+                  Target="[INSTALLFOLDER]FluidCursor.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <Shortcut Id="MenuSettings"
+                  Name="Fluid Cursor Settings"
+                  Description="Fluid Cursor settings"
+                  Target="[INSTALLFOLDER]FluidCursor.exe"
+                  Arguments="--settings"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RemoveFolder Id="CleanAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\ChrisAILabs\FluidCursor" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="B4D2F9C1-3E05-4A8B-8C23-5F9D6E2E4B02">
+        <Shortcut Id="DesktopSettings"
+                  Name="Fluid Cursor Settings"
+                  Description="Fluid Cursor settings"
+                  Target="[INSTALLFOLDER]FluidCursor.exe"
+                  Arguments="--settings"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\ChrisAILabs\FluidCursor" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="StartupShortcut" Directory="StartupFolder" Guid="C5E3A0D2-4F16-4B9C-9D34-6A0E7F3F5C03">
+        <Shortcut Id="StartupApp"
+                  Name="Fluid Cursor"
+                  Description="Fluid Cursor (starts with Windows)"
+                  Target="[INSTALLFOLDER]FluidCursor.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\ChrisAILabs\FluidCursor" Name="Startup" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="Main" Title="Fluid Cursor" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="AppShortcuts" />
+    </Feature>
+  </Package>
+</Wix>
