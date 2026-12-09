@@ -239,6 +239,8 @@ Zero external package managers, zero CMake bloat, zero third-party DLLs. Everyth
 
 ---
 
-## License
+## License & Code Signing Policy
 
 [MIT License](LICENSE) — use it, fork it, learn from it, build your own effects.
+
+See [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md) for our build integrity, privacy (100% offline, zero telemetry), and code signing policy.
