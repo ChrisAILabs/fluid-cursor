@@ -4,6 +4,7 @@
 
 Built by [@ChrisAIcoach](https://x.com/ChrisAIcoach) (ChrisAILabs). Free and open source under the **MIT License**.
 
+[![Build Windows MSI](https://github.com/ChrisAILabs/fluid-cursor/actions/workflows/build-release.yml/badge.svg)](https://github.com/ChrisAILabs/fluid-cursor/actions/workflows/build-release.yml)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078D6?style=flat-square)](#download--install)
 [![Engine](https://img.shields.io/badge/Engine-C%2B%2B20%20%2B%20OpenGL%203.3-8b7bff?style=flat-square)](#architecture--build-from-source)
 [![Size](https://img.shields.io/badge/MSI%20Installer-1.97%20MB-36d6ff?style=flat-square)](#download--install)

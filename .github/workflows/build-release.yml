@@ -1,0 +1,53 @@
+name: Build Windows MSI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install WiX Toolset v5
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          "$env:USERPROFILE\.dotnet\tools" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Compile FluidCursor.exe + MSI
+        shell: pwsh
+        run: |
+          $ver = "1.1.8"
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -match '^v(.+)$') {
+            $ver = $Matches[1]
+          }
+          Write-Host "Building Fluid Cursor v$ver on GitHub runner..."
+          .\build.ps1 -Version $ver -BuildMsi
+          $msi = "release\FluidCursor-Setup-$ver.msi"
+          $hash = (Get-FileHash $msi -Algorithm SHA256).Hash
+          "$hash  FluidCursor-Setup-$ver.msi" | Out-File -FilePath "release\SHA256SUMS.txt" -Encoding ascii
+          Write-Host "SHA256: $hash"
+
+      - name: Generate GitHub Build Provenance Attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'release/FluidCursor-Setup-*.msi'
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluidCursor-Windows-x64
+          path: |
+            dist/FluidCursor.exe
+            release/FluidCursor-Setup-*.msi
+            release/SHA256SUMS.txt
